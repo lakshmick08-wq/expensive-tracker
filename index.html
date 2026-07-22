@@ -281,6 +281,61 @@
       </section>
 
       <!-- ══════════════════════════════════════════
+           SMART SMS IMPORT
+      ══════════════════════════════════════════ -->
+      <section class="card sms-card" aria-labelledby="sms-heading">
+        <h2 id="sms-heading" class="section-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Smart SMS Import
+          <span class="section-subtitle">Paste a bank SMS to auto-add an expense</span>
+        </h2>
+
+        <div class="sms-two-col">
+          <!-- Left: textarea + controls -->
+          <div>
+            <label for="sms-textarea" class="form-label" style="margin-bottom:6px;display:block;">Bank Transaction SMS</label>
+            <textarea
+              id="sms-textarea"
+              class="sms-textarea"
+              placeholder="Paste your bank transaction SMS here...
+
+Example:
+Dear Customer, Your A/C XXXXX1234 has been debited by INR 350.00 on 22-Jul-2026 at ZOMATO UPI. Available Balance Rs.25,450."
+              aria-label="Bank transaction SMS input"
+            ></textarea>
+
+            <div class="sms-btn-row">
+              <button id="sms-parse-btn" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+                Parse SMS
+              </button>
+              <button id="sms-clear-btn" class="btn btn-ghost">Clear</button>
+            </div>
+
+            <!-- Status / error message -->
+            <div id="sms-status" class="sms-status" role="alert"></div>
+
+            <!-- Smart Insights after import -->
+            <div id="sms-insights-container"></div>
+          </div>
+
+          <!-- Right: Recent SMS Imports -->
+          <div class="sms-recent-panel">
+            <div class="sms-recent-title">Recent SMS Imports</div>
+            <div id="sms-recent-list">
+              <p class="sms-no-recent">No imports yet. Paste an SMS to get started.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
            BUDGET PLANNER
       ══════════════════════════════════════════ -->
       <section class="card" aria-labelledby="budget-heading">
@@ -415,7 +470,7 @@
       <p>© <span id="footer-year"></span> ExpenseTracker · Data stored locally in your browser.</p>
     </footer>
 
-    <!-- App Scripts — order matters: storage → chart → feature modules → script -->
+    <!-- App Scripts — order matters: storage → chart → feature modules → script → smsParser -->
     <script src="js/storage.js"></script>
     <script src="js/chart.js"></script>
     <script src="js/budget.js"></script>
@@ -424,5 +479,6 @@
     <script src="js/badges.js"></script>
     <script src="js/export.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/smsParser.js"></script>
   </body>
 </html>

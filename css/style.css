@@ -1191,3 +1191,265 @@ body {
   .budget-input    { width: 70px; }
 }
 
+
+/* ============================================================
+   SMART SMS PARSER — styles
+   Follows existing light theme tokens (no dark mode)
+   ============================================================ */
+
+/* ── SMS Card Layout ─────────────────────────────────────── */
+.sms-card {
+  /* inherits .card base */
+}
+
+.sms-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+@media (max-width: 700px) {
+  .sms-two-col { grid-template-columns: 1fr; }
+}
+
+/* ── Textarea ────────────────────────────────────────────── */
+.sms-textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  color: var(--text);
+  background: #f9fafb;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  line-height: 1.55;
+}
+.sms-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79,141,253,0.15);
+  background: #fff;
+}
+.sms-textarea::placeholder { color: var(--text-light); }
+
+/* ── Buttons row ─────────────────────────────────────────── */
+.sms-btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ── Status message ──────────────────────────────────────── */
+.sms-status {
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  display: none;
+}
+.sms-status--info    { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+.sms-status--warning { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.sms-status--success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.sms-status--error   { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* ── Recent Imports Panel ────────────────────────────────── */
+.sms-recent-panel {
+  border-left: 1px solid var(--border);
+  padding-left: 20px;
+}
+.sms-recent-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.sms-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  margin-bottom: 7px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.sms-recent-item:hover {
+  box-shadow: var(--shadow);
+  transform: translateX(2px);
+}
+.sms-recent-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  width: 30px;
+  text-align: center;
+}
+.sms-recent-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sms-recent-name {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sms-recent-cat {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+.sms-recent-amount {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.sms-no-recent {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* ── Insights after import ───────────────────────────────── */
+#sms-insights-container { display: none; margin-top: 14px; }
+
+.sms-insights-card {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  animation: sms-fadein 0.35s ease;
+}
+@keyframes sms-fadein {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.sms-insights-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-bottom: 8px;
+}
+.sms-insights-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sms-insight-item {
+  font-size: 0.83rem;
+  color: var(--text);
+  background: rgba(255,255,255,0.7);
+  border-radius: 7px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--primary);
+}
+
+/* ── Confirmation Modal ──────────────────────────────────── */
+.sms-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  backdrop-filter: blur(2px);
+}
+.sms-modal-overlay.sms-modal-visible { opacity: 1; }
+
+.sms-modal-card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  width: 100%;
+  max-width: 400px;
+  margin: 16px;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.25s ease;
+}
+.sms-modal-overlay.sms-modal-visible .sms-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.sms-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.sms-modal-badge {
+  font-size: 1.8rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff;
+  border-radius: 12px;
+}
+.sms-modal-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sms-modal-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sms-modal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+.sms-modal-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.sms-modal-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.sms-amt-hl {
+  color: var(--primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sms-modal-actions {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px 20px;
+  justify-content: flex-end;
+}
+.sms-modal-actions .btn {
+  min-width: 110px;
+}
