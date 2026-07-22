@@ -15,7 +15,7 @@ const ApiService = (() => {
 
   // ── Configuration ────────────────────────────────────────────
   const CONFIG_KEY = 'expense_api_base_url';
-  const DEFAULT_URL = 'http://localhost:8080';
+  const DEFAULT_URL = 'http://localhost:8081';
 
   let _baseUrl = localStorage.getItem(CONFIG_KEY) || DEFAULT_URL;
   let _isOnline = false;   // set by health check
