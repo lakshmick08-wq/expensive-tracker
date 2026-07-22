@@ -463,6 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof GoalManager    !== 'undefined') GoalManager.init();
   if (typeof ExportManager  !== 'undefined') ExportManager.init();
   if (typeof BadgeManager   !== 'undefined') BadgeManager.render();
+  initConnectionBanner();
 });
 
 // Also run immediately if already loaded
@@ -472,3 +473,95 @@ if (document.readyState !== 'loading') {
   if (typeof ExportManager  !== 'undefined') ExportManager.init();
   if (typeof BadgeManager   !== 'undefined') BadgeManager.render();
 }
+
+// ─────────────────────────────────────────────────────────────
+// CONNECTION BANNER — Spring Boot backend status indicator
+// ─────────────────────────────────────────────────────────────
+function initConnectionBanner() {
+  if (typeof ApiService === 'undefined') return;
+
+  const banner    = document.getElementById('connection-banner');
+  const iconEl    = document.getElementById('connection-icon');
+  const textEl    = document.getElementById('connection-text');
+  const serverBtn = document.getElementById('btn-change-server');
+
+  if (!banner) return;
+
+  // Update banner when connection status changes
+  ApiService.onStatusChange(online => {
+    banner.className = `connection-banner connection-banner--${online ? 'online' : 'offline'}`;
+    iconEl.textContent  = online ? '🟢' : '🟡';
+    textEl.textContent  = online
+      ? `Connected to backend — ${ApiService.getBaseUrl()}`
+      : `Offline mode — LocalStorage only (server: ${ApiService.getBaseUrl()})`;
+
+    // Refresh data from API when connection restores
+    if (online) {
+      BackendStorage.loadAll().then(() => renderAll()).catch(() => {});
+    }
+  });
+
+  // Initial health check
+  ApiService.checkHealth().then(online => {
+    if (online) {
+      // Load data from backend on startup
+      BackendStorage.loadAll().then(() => renderAll()).catch(() => {});
+    }
+  });
+
+  // Server URL change button
+  serverBtn && serverBtn.addEventListener('click', () => {
+    const current = ApiService.getBaseUrl();
+    const newUrl = prompt('Enter Spring Boot server URL:', current);
+    if (newUrl && newUrl.trim()) {
+      ApiService.setServerUrl(newUrl.trim());
+      showToast('🔄 Server URL updated. Reconnecting…', 'success');
+      ApiService.checkHealth();
+    }
+  });
+
+  // Poll server health every 30 seconds
+  setInterval(() => ApiService.checkHealth(), 30_000);
+}
+
+// ─────────────────────────────────────────────────────────────
+// OVERRIDE form submit to use BackendStorage when available
+// ─────────────────────────────────────────────────────────────
+(function patchFormSubmit() {
+  const form = document.getElementById('expense-form');
+  if (!form) return;
+
+  // Replace the original submit handler
+  form.addEventListener('submit', async function patchedSubmit(e) {
+    if (typeof BackendStorage === 'undefined' || typeof ApiService === 'undefined') return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    clearErrors();
+
+    const formData = {
+      name:     document.getElementById('expense-name').value,
+      amount:   document.getElementById('expense-amount').value,
+      category: document.getElementById('expense-category').value,
+      date:     document.getElementById('expense-date').value,
+    };
+
+    // Basic client-side validation (mirrors existing validateForm)
+    let valid = true;
+    if (!formData.name.trim()) { setError('name', 'Expense name is required.'); valid = false; }
+    if (!formData.amount || parseFloat(formData.amount) <= 0) { setError('amount', 'Enter a valid amount.'); valid = false; }
+    if (!formData.category) { setError('category', 'Please select a category.'); valid = false; }
+    if (!formData.date) { setError('date', 'Please pick a date.'); valid = false; }
+    if (!valid) return;
+
+    try {
+      await BackendStorage.addExpense(formData);
+      form.reset();
+      document.getElementById('expense-date').value = new Date().toISOString().split('T')[0];
+      renderAll();
+      const mode = ApiService.isOnline() ? '(saved to server)' : '(saved locally)';
+      showToast(`✅ Expense added ${mode}`, 'success');
+    } catch (err) {
+      showToast('❌ Failed to add expense: ' + err.message, 'error');
+    }
+  }, true); // capture phase: runs before original handler
+})();

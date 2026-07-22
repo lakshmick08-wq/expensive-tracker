@@ -37,6 +37,16 @@
     </header>
 
     <!-- ══════════════════════════════════════════
+         CONNECTION STATUS BANNER
+         Shown when the Spring Boot backend is detected
+    ══════════════════════════════════════════ -->
+    <div id="connection-banner" class="connection-banner connection-banner--checking" role="status" aria-live="polite">
+      <span id="connection-icon">⏳</span>
+      <span id="connection-text">Checking server connection…</span>
+      <button id="btn-change-server" class="connection-btn" title="Change server URL">⚙ Server</button>
+    </div>
+
+    <!-- ══════════════════════════════════════════
          MAIN CONTENT
     ══════════════════════════════════════════ -->
     <main class="main-content">
@@ -470,7 +480,8 @@ Dear Customer, Your A/C XXXXX1234 has been debited by INR 350.00 on 22-Jul-2026 
       <p>© <span id="footer-year"></span> ExpenseTracker · Data stored locally in your browser.</p>
     </footer>
 
-    <!-- App Scripts — order matters: storage → chart → feature modules → script → smsParser -->
+    <!-- App Scripts — order matters: api → storage → chart → feature modules → script → smsParser -->
+    <script src="js/api.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/chart.js"></script>
     <script src="js/budget.js"></script>

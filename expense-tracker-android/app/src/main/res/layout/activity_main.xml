@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  activity_main.xml — Main screen layout for the Expense Tracker Android companion app.
+  Uses Material Design components with a clean light theme.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F5F7FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- App Header -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💰 Expense Tracker"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Smart SMS Transaction Tracker"
+            android:textSize="13sp"
+            android:textColor="#6B7280"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Server Connection Status -->
+        <TextView
+            android:id="@+id/tv_server_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔵 Connecting to server…"
+            android:textSize="13sp"
+            android:textColor="#2563EB"
+            android:background="#EFF6FF"
+            android:padding="10dp"
+            android:layout_marginBottom="8dp"
+            style="@style/StatusCard" />
+
+        <!-- SMS Permission Status -->
+        <TextView
+            android:id="@+id/tv_permission_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⏳ Checking SMS permission…"
+            android:textSize="13sp"
+            android:padding="10dp"
+            android:layout_marginBottom="16dp"
+            style="@style/StatusCard" />
+
+        <!-- Grant Permission Button (shown if denied) -->
+        <Button
+            android:id="@+id/btn_grant_permission"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Grant SMS Permission"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <!-- Server URL Button -->
+        <Button
+            android:id="@+id/btn_server_url"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚙ Change Server URL"
+            android:layout_marginBottom="16dp"
+            style="@style/Widget.MaterialComponents.Button.TextButton" />
+
+        <!-- Recent SMS Imports Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Recent SMS Imports"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#333333" />
+
+            <Button
+                android:id="@+id/btn_refresh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="↻ Refresh"
+                android:textSize="12sp"
+                style="@style/Widget.MaterialComponents.Button.TextButton" />
+        </LinearLayout>
+
+        <!-- Progress indicator -->
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Empty state -->
+        <TextView
+            android:id="@+id/tv_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No SMS imports yet.\nGrant SMS permission and receive a bank transaction SMS to get started."
+            android:textColor="#9CA3AF"
+            android:textAlignment="center"
+            android:padding="24dp"
+            android:visibility="gone" />
+
+        <!-- Transaction list -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_transactions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+    </LinearLayout>
+</ScrollView>
