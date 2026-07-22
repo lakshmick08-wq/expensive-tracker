@@ -1,0 +1,27 @@
+# Spring Boot
+expense-tracker-backend/target/
+
+# Gradle
+.gradle/
+**/.gradle/
+build/
+**/build/
+
+# Java
+*.class
+
+# Android
+local.properties
+captures/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
